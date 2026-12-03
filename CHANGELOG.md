@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+* aligning routes paths to GOV.UK Prototyping kit v14.0.3
+
 ## 1.2.0
 
 * add templates and contribution guidance to README
