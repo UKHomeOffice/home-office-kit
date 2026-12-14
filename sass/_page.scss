@@ -6,21 +6,15 @@ $hods-secondary-button-border-width: 1px;
 
 $button-shadow-size: $govuk-border-width-form-element;
 
-.hods-page,
-#story-root,
-#root,
-.hods-page body, /// Updated to only change body styling if within a .hods-page - this is a change from the Home Office design system (a possible bug fix?)
-html {
-  background-color: #F5F5F5 !important;
-  color: #0b0c0c;
-  font-family: 'Roboto', 'Arial', sans-serif;
-  margin: 0;
-}
-
-.hods-page,
-body,
-html {
-  height: 100%;
+html:has(.hods-page),
+#story-root:has(.hods-page),
+#root:has(.hods-page),
+.hods-page {
+background-color: #F5F5F5 !important;
+color: #0b0c0c;
+font-family: 'Roboto', 'Arial', sans-serif;
+margin: 0;
+min-height: 100vh;
 }
 
 .hods-page {
@@ -31,9 +25,16 @@ html {
   flex: 1 0 auto;
   padding: initial;
 
-  .hods-page {
-    height: initial;
+  >.govuk-width-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+
+    @include govuk-media-query($from: desktop) {
+      width: 100%;
+    }
   }
+
 
   &__body {
     flex: 1 1 auto;
